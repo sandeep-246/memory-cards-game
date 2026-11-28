@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<!-- Created by Sandeep. Copyright 2026 Sandeep. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Sandeep">
+<meta name="copyright" content="Sandeep">
+<meta name="theme-color" content="#FFF1DE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Memory Cards">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memory Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF1DE; --card:#FFFFFF; --ink:#2B2350; --soft:#6B6390; --accent:#FF6B6B; --onaccent:#2B2350; --line:rgba(43,35,80,.2);
+  --back:#4B3FA8; --pair:#2FBF9B;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17142B; --card:#241F45; --ink:#F2EEFF; --soft:#A9A1CF; --accent:#FF8A8A; --onaccent:#2B1230; --line:rgba(242,238,255,.22);
+    --back:#6C5CE7; --pair:#3DDBB0; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17142B; --card:#241F45; --ink:#F2EEFF; --soft:#A9A1CF; --accent:#FF8A8A; --onaccent:#2B1230; --line:rgba(242,238,255,.22);
+  --back:#6C5CE7; --pair:#3DDBB0; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px); overscroll-behavior:none}
+body{
+  margin:0; min-height:100vh; min-height:100dvh; overscroll-behavior:none; touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none;
+  background-color:var(--bg); color:var(--ink); font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  display:flex; flex-direction:column; align-items:center;
+}
+[hidden]{display:none !important}
+.screen{width:100%; max-width:440px; flex:1; padding:24px 18px 20px; display:flex; flex-direction:column; align-items:center; gap:14px}
+.center{justify-content:center}
+h1{margin:0; font-size:3rem; line-height:1; font-weight:800; text-align:center}
+h2{margin:0; font-size:1.9rem; line-height:1.1; font-weight:800; text-align:center}
+p{margin:0}
+.hint{color:var(--soft); font-size:1.05rem; text-align:center}
+
+#splash{cursor:pointer; gap:14px; position:relative}
+.copy{position:absolute; left:0; right:0; bottom:16px; text-align:center; font-size:.85rem; color:var(--soft)}
+.icon{width:150px; height:150px; border-radius:36px; background:var(--card); border:3px solid var(--ink); box-shadow:0 6px 0 var(--ink); padding:12px}
+.icon svg{width:100%; height:100%; overflow:visible}
+.pop{animation:pop .6s ease-out both}
+@keyframes pop{from{transform:scale(.7) rotate(-6deg); opacity:0}to{transform:none; opacity:1}}
+
+.btn{
+  font:inherit; font-size:1.25rem; font-weight:700; width:100%; max-width:280px; padding:8px 18px; cursor:pointer;
+  background:var(--card); color:var(--ink); border:2px solid var(--ink); border-radius:16px; box-shadow:0 4px 0 var(--ink);
+}
+.btn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--ink)}
+.btn.main{background:var(--accent); color:var(--onaccent)}
+.btn:focus-visible,.lvl:focus-visible,.dk:focus-visible,.ib:focus-visible,.card:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+
+/* menu */
+.levels{display:flex; flex-direction:column; gap:12px; width:100%}
+.lvl{
+  display:flex; align-items:center; gap:16px; width:100%; text-align:left; font:inherit; color:var(--ink); cursor:pointer;
+  background:var(--card); border:2px solid var(--ink); border-radius:20px; padding:12px 16px; box-shadow:0 5px 0 var(--ink);
+}
+.lvl:active{transform:translateY(3px); box-shadow:0 2px 0 var(--ink)}
+.mini{display:grid; grid-template-columns:repeat(4,11px); gap:3px; flex:0 0 auto}
+.mini i{display:block; width:11px; height:14px; border-radius:3px; background:var(--back)}
+.lt b{display:block; font-size:1.4rem; line-height:1.1}
+.lt small{display:block; color:var(--soft); font-size:.9rem}
+.dock{display:flex; gap:26px; justify-content:center; margin-top:10px}
+.dk{display:flex; flex-direction:column; align-items:center; gap:4px; background:none; border:0; color:var(--ink); font:inherit; font-weight:700; font-size:.95rem; cursor:pointer}
+.dk .ic{width:58px; height:58px; border-radius:50%; background:var(--card); border:2px solid var(--ink); box-shadow:0 4px 0 var(--ink); display:grid; place-items:center}
+.dk:active .ic{transform:translateY(3px); box-shadow:0 1px 0 var(--ink)}
+.dk:disabled{opacity:.4; cursor:not-allowed}
+.ic svg,.ib svg{width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+.cardbox{background:var(--card); border:2px solid var(--ink); border-radius:20px; padding:16px; width:100%}
+.help{display:flex; flex-direction:column; gap:8px; font-size:1.05rem; line-height:1.35}
+
+/* game */
+.bar{width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px}
+.stats{display:flex; gap:10px}
+.st{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:2px 12px; text-align:center; min-width:70px}
+.st span{display:block; font-size:.75rem; color:var(--soft); line-height:1.1; padding-top:2px}
+.st b{display:block; font-size:1.2rem; line-height:1.1; padding-bottom:2px}
+.ib{width:46px; height:46px; border-radius:14px; border:2px solid var(--ink); background:var(--card); color:var(--ink); display:grid; place-items:center; cursor:pointer; box-shadow:0 3px 0 var(--ink)}
+.board{
+  --rows:4; width:min(100%,400px,calc((100dvh - 230px) * 4 / (var(--rows) * 1.2)));
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; perspective:900px;
+}
+.card{position:relative; aspect-ratio:5/6; padding:0; border:0; background:none; cursor:pointer; font:inherit}
+.inner{position:absolute; inset:0; transform-style:preserve-3d; transition:transform .45s}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{
+  position:absolute; inset:0; display:grid; place-items:center; border-radius:14px; border:2px solid var(--ink);
+  backface-visibility:hidden; -webkit-backface-visibility:hidden; box-shadow:0 3px 0 var(--ink);
+}
+.back{
+  background-color:var(--back); color:rgba(255,255,255,.55); font-size:2rem; font-weight:800;
+  background-image:radial-gradient(circle,rgba(255,255,255,.22) 0 2px,transparent 3px); background-size:14px 14px;
+}
+.back::after{content:"?"}
+.front{background:var(--card); transform:rotateY(180deg); font-size:clamp(1.6rem,9vw,2.6rem); line-height:1}
+.card.matched .front{border-color:var(--pair); background:color-mix(in srgb,var(--pair) 22%,var(--card)); box-shadow:0 3px 0 var(--pair)}
+.card.matched .inner{animation:bump .4s .35s ease-out}
+@keyframes bump{50%{transform:rotateY(180deg) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.pop,.inner,.card.matched .inner{animation:none; transition:none}}
+
+.modal{position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; padding:20px; z-index:10}
+.box{background:var(--bg); border:3px solid var(--ink); border-radius:22px; padding:24px; width:100%; max-width:310px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; box-shadow:0 6px 0 var(--ink)}
+</style>
+</head>
+<body>
+
+<section id="splash" class="screen center" aria-label="Memory Cards">
+  <div class="icon pop">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <g transform="rotate(-10 34 55)">
+        <rect x="12" y="22" width="40" height="56" rx="6" fill="#4B3FA8" stroke="#2B2350" stroke-width="3"/>
+        <circle cx="32" cy="50" r="6" fill="#fff" opacity=".35"/>
+      </g>
+      <g transform="rotate(10 64 50)">
+        <rect x="44" y="18" width="40" height="56" rx="6" fill="#fff" stroke="#2B2350" stroke-width="3"/>
+        <polygon points="64.0,32.0 67.5,41.1 77.3,41.7 69.7,47.9 72.2,57.3 64.0,52.0 55.8,57.3 58.3,47.9 50.7,41.7 60.5,41.1" fill="#FF6B6B" stroke="#2B2350" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+    </svg>
+  </div>
+  <h1>Memory Cards</h1>
+  <p class="hint">Tap to start</p>
+  <p class="copy">&copy; 2026 Sandeep. All rights reserved.</p>
+</section>
+
+<section id="menu" class="screen center" hidden>
+  <h1>Memory Cards</h1>
+  <p class="hint">Pick a level to play</p>
+  <div class="levels" id="levels"></div>
+  <div class="dock">
+    <button type="button" class="dk" id="bCont"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>Continue</button>
+    <button type="button" class="dk" id="bHelp"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7M12 17v.3"/></svg></span>Help</button>
+    <button type="button" class="dk" id="bQuit"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.6 7a8 8 0 1 0 10.8 0"/></svg></span>Quit</button>
+  </div>
+</section>
+
+<section id="help" class="screen" hidden>
+  <h2>How to play</h2>
+  <div class="cardbox help">
+    <p>All cards start face down. Tap a card to flip it, then tap a second card.</p>
+    <p>If the two pictures match, they stay face up. If not, they flip back, so remember where they were.</p>
+    <p>Find every pair to win. Fewer moves and less time make a better score.</p>
+    <p>Easy has 6 pairs, Medium has 8 and Hard has 10.</p>
+  </div>
+  <button type="button" class="btn main" id="bHelpBack">Back</button>
+</section>
+
+<section id="game" class="screen" hidden>
+  <div class="bar">
+    <div class="stats">
+      <div class="st"><span>Moves</span><b id="mv">0</b></div>
+      <div class="st"><span>Time</span><b id="tm">0:00</b></div>
+      <div class="st"><span>Pairs</span><b id="pr">0/6</b></div>
+    </div>
+    <button type="button" class="ib" id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+  <div class="board" id="board"></div>
+</section>
+
+<section id="bye" class="screen center" hidden>
+  <h2>Thanks for playing</h2>
+  <p class="hint">You can close this tab now.</p>
+  <button type="button" class="btn main" id="bAgain">Back to menu</button>
+</section>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="box">
+    <h2 id="mTitle"></h2>
+    <p class="hint" id="mText"></p>
+    <button type="button" class="btn main" id="mOk"></button>
+    <button type="button" class="btn" id="mCancel"></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var EMOJI=["\ud83c\udf4e","\ud83d\udc36","\ud83d\ude97","\u2b50","\ud83c\udf88","\ud83d\udc31","\ud83c\udf55","\u26bd","\ud83c\udf08","\ud83c\udfb5"];
+  var NAMES=["apple","dog","car","star","balloon","cat","pizza","ball","rainbow","music"];
+  var LV={easy:{pairs:6,rows:3,name:"Easy"},medium:{pairs:8,rows:4,name:"Medium"},hard:{pairs:10,rows:5,name:"Hard"}};
+  var KS="sandeep-memory-save",KB="sandeep-memory-best";
+  var $=function(id){return document.getElementById(id)};
+  var screens=["splash","menu","help","game","bye"];
+  var level="easy",deck=[],els=[],first=null,lock=false,moves=0,secs=0,matches=0,started=false,paused=false,done=false,tick=null,gid=0,mOk=null,mCancel=null;
+
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function fmt(t){var m=Math.floor(t/60),s=t%60;return m+":"+(s<10?"0":"")+s}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function loadBest(){try{var b=JSON.parse(localStorage.getItem(KB)||"{}");return b&&typeof b==="object"?b:{}}catch(e){return{}}}
+  function saveBest(b){try{localStorage.setItem(KB,JSON.stringify(b))}catch(e){}}
+
+  /* saved game */
+  function saveGame(){
+    if(!started||done||!deck.length)return;
+    try{localStorage.setItem(KS,JSON.stringify({level:level,deck:deck,moves:moves,secs:secs}))}catch(e){}
+  }
+  function clearSave(){try{localStorage.removeItem(KS)}catch(e){}}
+  function readSave(){
+    try{
+      var s=JSON.parse(localStorage.getItem(KS)||"null");
+      if(!s||!LV[s.level]||!Array.isArray(s.deck)||s.deck.length!==LV[s.level].pairs*2)return null;
+      var ok=s.deck.every(function(c){return c&&typeof c.s==="number"&&c.s>=0&&c.s<EMOJI.length});
+      return ok?s:null;
+    }catch(e){return null}
+  }
+
+  function show(id){
+    screens.forEach(function(s){$(s).hidden=(s!==id)});
+    window.scrollTo(0,0);
+    if(id==="menu")renderMenu();
+  }
+  function renderMenu(){
+    var b=loadBest(),box=$("levels");box.innerHTML="";
+    ["easy","medium","hard"].forEach(function(k){
+      var L=LV[k],btn=el("button","lvl");btn.type="button";
+      var mini=el("span","mini");for(var i=0;i<L.pairs*2;i++)mini.appendChild(el("i"));
+      var tx=el("span","lt");tx.appendChild(el("b",null,L.name));
+      tx.appendChild(el("small",null,L.pairs+" pairs - "+(b[k]?"Best "+b[k].m+" moves, "+fmt(b[k].t):"No best yet")));
+      btn.appendChild(mini);btn.appendChild(tx);
+      btn.addEventListener("click",function(){startGame(k)});
+      box.appendChild(btn);
+    });
+    $("bCont").disabled=!readSave();
+  }
+
+  /* board */
+  function hud(){$("mv").textContent=moves;$("tm").textContent=fmt(secs);$("pr").textContent=matches+"/"+LV[level].pairs}
+  function setLabel(i){
+    var f=els[i].classList.contains("flipped");
+    els[i].setAttribute("aria-label","Card "+(i+1)+", "+(f?NAMES[deck[i].s]:"face down"));
+  }
+  function buildBoard(){
+    var g=$("board");g.innerHTML="";els=[];
+    g.style.setProperty("--rows",LV[level].rows);
+    deck.forEach(function(c,i){
+      var b=el("button","card");b.type="button";
+      var inner=el("span","inner");
+      inner.appendChild(el("span","face back"));
+      inner.appendChild(el("span","face front",EMOJI[c.s]));
+      b.appendChild(inner);
+      if(c.m)b.classList.add("flipped","matched");
+      b.addEventListener("click",function(){flip(i)});
+      g.appendChild(b);els.push(b);setLabel(i);
+    });
+  }
+  function startTimer(){stopTimer();tick=setInterval(function(){secs++;$("tm").textContent=fmt(secs)},1000)}
+  function stopTimer(){clearInterval(tick);tick=null}
+
+  function startGame(k){
+    stopTimer();gid++;level=k;
+    var ids=[];for(var i=0;i<LV[k].pairs;i++)ids.push(i);
+    deck=shuffle(ids.concat(ids)).map(function(s){return{s:s,m:false}});
+    moves=0;secs=0;matches=0;started=false;paused=false;done=false;first=null;lock=false;
+    clearSave();buildBoard();hud();show("game");
+  }
+  function flip(i){
+    if(lock||paused||done)return;
+    var c=deck[i],b=els[i];
+    if(c.m||b.classList.contains("flipped"))return;
+    b.classList.add("flipped");setLabel(i);
+    if(!started){started=true;startTimer()}
+    if(first===null){first=i;return}
+    var a=first;first=null;moves++;
+    if(deck[a].s===c.s){
+      deck[a].m=true;c.m=true;els[a].classList.add("matched");b.classList.add("matched");matches++;hud();
+      if(matches===LV[level].pairs)win();
+    }else{
+      hud();lock=true;var my=gid;
+      setTimeout(function(){
+        if(my!==gid)return;
+        els[a].classList.remove("flipped");b.classList.remove("flipped");setLabel(a);setLabel(i);lock=false;
+      },800);
+    }
+  }
+  function win(){
+    done=true;stopTimer();clearSave();
+    var b=loadBest(),cur=b[level];
+    var isBest=!cur||moves<cur.m||(moves===cur.m&&secs<cur.t);
+    if(isBest){b[level]={m:moves,t:secs};saveBest(b)}
+    var my=gid;
+    setTimeout(function(){
+      if(my!==gid||$("game").hidden)return;
+      modal("You win!","Moves: "+moves+" - Time: "+fmt(secs)+(isBest?" - New best!":""),"Play again",function(){startGame(level)},"Back to menu",function(){show("menu")});
+    },800);
+  }
+  function pause(){
+    if(done||paused||!deck.length||$("game").hidden)return;
+    paused=true;stopTimer();saveGame();
+    modal("Paused","Moves: "+moves+" - Time: "+fmt(secs),"Resume",resume,"Menu",function(){show("menu")});
+  }
+  function resume(){paused=false;if(started)startTimer()}
+
+  /* modal */
+  function modal(title,text,okL,okF,cL,cF){
+    $("mTitle").textContent=title;$("mText").textContent=text;
+    $("mOk").textContent=okL;$("mCancel").textContent=cL;mOk=okF;mCancel=cF;
+    $("modal").hidden=false;$("mOk").focus();
+  }
+  $("mOk").addEventListener("click",function(){$("modal").hidden=true;var f=mOk;mOk=null;if(f)f()});
+  $("mCancel").addEventListener("click",function(){$("modal").hidden=true;var f=mCancel;mCancel=null;if(f)f()});
+
+  /* navigation */
+  function goMenu(){if(!$("splash").hidden)show("menu")}
+  $("splash").addEventListener("click",goMenu);
+  $("splash").tabIndex=0;
+  $("splash").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")goMenu()});
+  $("bCont").addEventListener("click",function(){
+    var s=readSave();if(!s)return;
+    gid++;level=s.level;deck=s.deck.map(function(c){return{s:c.s,m:!!c.m}});moves=s.moves||0;secs=s.secs||0;
+    matches=deck.filter(function(c){return c.m}).length/2;
+    started=true;paused=true;done=false;first=null;lock=false;
+    buildBoard();hud();show("game");
+    modal("Paused","Moves: "+moves+" - Time: "+fmt(secs),"Resume",resume,"Menu",function(){show("menu")});
+  });
+  $("bHelp").addEventListener("click",function(){show("help")});
+  $("bHelpBack").addEventListener("click",function(){show("menu")});
+  $("bQuit").addEventListener("click",function(){show("bye");try{window.close()}catch(e){}});
+  $("bAgain").addEventListener("click",function(){show("menu")});
+  $("bPause").addEventListener("click",pause);
+  document.addEventListener("visibilitychange",function(){if(document.hidden)pause()});
+  window.addEventListener("pagehide",saveGame);
+
+  show("splash");
+})();
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
